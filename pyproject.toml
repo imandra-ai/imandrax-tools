@@ -50,7 +50,7 @@ reportUnusedExpression = false
 reportUnusedVariable = "warning"
 
 [tool.ty.rules]
-invalid-return-type = "ignore"
+invalid-explicit-return = "ignore"
 
 
 [tool.ruff.lint]

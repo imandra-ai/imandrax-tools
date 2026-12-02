@@ -6,7 +6,7 @@ The following entries are directly available in IML without qualification.
 
 
 `+.`
-- Signature: `val +. : real -> real -> real`
+- Signature: `val (+.) : real -> real -> real`
 - Doc: [+.] is addition for reals
 
 
@@ -21,12 +21,12 @@ The following entries are directly available in IML without qualification.
 
 
 `||`
-- Signature: `val || : bool -> bool -> bool`
+- Signature: `val (||) : bool -> bool -> bool`
 - Doc: [||] is the boolean OR operator
 
 
 `&&`
-- Signature: `val && : bool -> bool -> bool`
+- Signature: `val (&&) : bool -> bool -> bool`
 - Doc: [&&] is the boolean AND operator
 
 
@@ -36,12 +36,12 @@ The following entries are directly available in IML without qualification.
 
 
 `=`
-- Signature: `val = : 'a -> 'a -> bool`
+- Signature: `val (=) : 'a -> 'a -> bool`
 - Doc: Equality. Must be applied to non-function types.
 
 
 `<>`
-- Signature: `val <> : 'a -> 'a -> bool`
+- Signature: `val (<>) : 'a -> 'a -> bool`
 - Doc: [<>] is the inequality operator
 
 
@@ -51,22 +51,22 @@ The following entries are directly available in IML without qualification.
 
 
 `==>`
-- Signature: `val ==> : bool -> bool -> bool`
+- Signature: `val (==>) : bool -> bool -> bool`
 - Doc: [==>] is logical implication
 
 
 `<==`
-- Signature: `val <== : bool -> bool -> bool`
+- Signature: `val (<==) : bool -> bool -> bool`
 - Doc: [<==] is reverse logical implication
 
 
 `<==>`
-- Signature: `val <==> : bool -> bool -> bool`
+- Signature: `val (<==>) : bool -> bool -> bool`
 - Doc: [<==>] is logical equivalence
 
 
 `+`
-- Signature: `val + : int -> int -> int`
+- Signature: `val (+) : int -> int -> int`
 - Doc: [+] is integer addition
 
 
@@ -76,7 +76,7 @@ The following entries are directly available in IML without qualification.
 
 
 `>=`
-- Signature: `val >= : int -> int -> bool`
+- Signature: `val (>=) : int -> int -> bool`
 - Doc: [>=] is greater than or equal comparison for integers
 
 
@@ -111,17 +111,17 @@ The following entries are directly available in IML without qualification.
 
 
 `<`
-- Signature: `val < : int -> int -> bool`
+- Signature: `val (<) : int -> int -> bool`
 - Doc: [<] is less than comparison for integers
 
 
 `<=`
-- Signature: `val <= : int -> int -> bool`
+- Signature: `val (<=) : int -> int -> bool`
 - Doc: [<=] is less than or equal comparison for integers
 
 
 `>`
-- Signature: `val > : int -> int -> bool`
+- Signature: `val (>) : int -> int -> bool`
 - Doc: [>] is greater than comparison for integers
 
 
@@ -136,22 +136,22 @@ The following entries are directly available in IML without qualification.
 
 
 `<.`
-- Signature: `val <. : real -> real -> bool`
+- Signature: `val (<.) : real -> real -> bool`
 - Doc: [<.] is less than comparison for reals
 
 
 `<=.`
-- Signature: `val <=. : real -> real -> bool`
+- Signature: `val (<=.) : real -> real -> bool`
 - Doc: [<=.] is less than or equal comparison for reals
 
 
 `>.`
-- Signature: `val >. : real -> real -> bool`
+- Signature: `val (>.) : real -> real -> bool`
 - Doc: [>.] is greater than comparison for reals
 
 
 `>=.`
-- Signature: `val >=. : real -> real -> bool`
+- Signature: `val (>=.) : real -> real -> bool`
 - Doc: [>=.] is greater than or equal comparison for reals
 
 
@@ -166,7 +166,7 @@ The following entries are directly available in IML without qualification.
 
 
 `~-`
-- Signature: `val ~- : int -> int`
+- Signature: `val (~-) : int -> int`
 - Doc: [~- x] returns the negation of integer [x]
 
 
@@ -176,27 +176,27 @@ The following entries are directly available in IML without qualification.
 
 
 `-`
-- Signature: `val - : int -> int -> int`
+- Signature: `val (-) : int -> int -> int`
 - Doc: [-] is integer subtraction
 
 
 `~+`
-- Signature: `val ~+ : int -> int`
+- Signature: `val (~+) : int -> int`
 - Doc: [~+ x] returns [x] unchanged (unary plus)
 
 
 `*`
-- Signature: `val * : int -> int -> int`
+- Signature: `val ( * ) : int -> int -> int`
 - Doc: [*] is integer multiplication
 
 
 `/`
-- Signature: `val / : int -> int -> int`
+- Signature: `val (/) : int -> int -> int`
 - Doc: Euclidian division on integers, see http://smtlib.cs.uiowa.edu/theories-Ints.shtml
 
 
 `mod`
-- Signature: `val mod : int -> int -> int`
+- Signature: `val (mod) : int -> int -> int`
 - Doc: Euclidian remainder on integers
 
 
@@ -216,12 +216,12 @@ The following entries are directly available in IML without qualification.
 
 
 `|>`
-- Signature: `val |> : 'a -> ('a -> 'b) -> 'b`
+- Signature: `val (|>) : 'a -> ('a -> 'b) -> 'b`
 - Doc: Pipeline operator. [x |> f] is the same as [f x], but it composes nicely: [ x |> f |> g |> h] can be more readable than [h(g(f x))].
 
 
 `@@`
-- Signature: `val @@ : ('a -> 'b) -> 'a -> 'b`
+- Signature: `val (@@) : ('a -> 'b) -> 'a -> 'b`
 - Doc: Right-associative application operator. [f @@ x] is the same as [f x], but it binds to the right: [f @@ g @@ h @@ x] is the same as [f (g (h x))] but with fewer parentheses.
 
 
@@ -231,37 +231,37 @@ The following entries are directly available in IML without qualification.
 
 
 `%>`
-- Signature: `val %> : ('a -> 'b) -> ('b -> 'c) -> 'a -> 'c`
+- Signature: `val (%>) : ('a -> 'b) -> ('b -> 'c) -> 'a -> 'c`
 - Doc: Mathematical composition operator. [f %> g] is [fun x -> g (f x)]
 
 
 `-.`
-- Signature: `val -. : real -> real -> real`
+- Signature: `val (-.) : real -> real -> real`
 - Doc: [-.] is subtraction for reals
 
 
 `~-.`
-- Signature: `val ~-. : real -> real`
+- Signature: `val (~-.) : real -> real`
 - Doc: [~-.] is negation for reals
 
 
 `*.`
-- Signature: `val *. : real -> real -> real`
+- Signature: `val ( *. ) : real -> real -> real`
 - Doc: [*.] is multiplication for reals
 
 
 `/.`
-- Signature: `val /. : real -> real -> real`
+- Signature: `val (/.) : real -> real -> real`
 - Doc: [/.] is division for reals
 
 
 `@`
-- Signature: `val @ : 'a list -> 'a list -> 'a list`
+- Signature: `val (@) : 'a list -> 'a list -> 'a list`
 - Doc: Infix alias to {!List.append}
 
 
 `^`
-- Signature: `val ^ : String.t -> String.t -> String.t`
+- Signature: `val (^) : String.t -> String.t -> String.t`
 - Doc: Alias to {!String.append}
 
 
@@ -286,8 +286,6 @@ The following entries are directly available in IML without qualification.
 
 
 `--`
-- Signature: `val -- : int list -> int list -> int list`
-- Doc: Alias to {!List.(--)}
-- Note: `end` is not included in the generated list of `(start -- end)`.
-- Example: `(1--3) (* gives [1;2] *)`
+- Signature: `val (--) : int -> int -> int list`
+- Doc: Alias to {!List.(--)}. [a -- b] is [a; a+1; ...; b-1], excluding [b]: [1 -- 3] = [1; 2]
 

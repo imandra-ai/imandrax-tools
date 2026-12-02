@@ -1,7 +1,7 @@
 - module: ""
   name: +.
   type: function
-  signature: 'val +. : real -> real -> real'
+  signature: 'val (+.) : real -> real -> real'
   doc: '[+.] is addition for reals'
   pattern: Real number arithmetic addition
 - module: Int
@@ -67,13 +67,13 @@
 - module: ""
   name: '||'
   type: function
-  signature: 'val || : bool -> bool -> bool'
+  signature: 'val (||) : bool -> bool -> bool'
   doc: '[||] is the boolean OR operator'
   pattern: Logical OR operation between two boolean values
 - module: ""
   name: '&&'
   type: function
-  signature: 'val && : bool -> bool -> bool'
+  signature: 'val (&&) : bool -> bool -> bool'
   doc: '[&&] is the boolean AND operator'
   pattern: Logical AND operation between two boolean values
 - module: ""
@@ -85,13 +85,13 @@
 - module: ""
   name: "="
   type: function
-  signature: 'val = : ''a -> ''a -> bool'
+  signature: 'val (=) : ''a -> ''a -> bool'
   doc: Equality. Must be applied to non-function types.
   pattern: Value equality comparison
 - module: ""
   name: <>
   type: function
-  signature: 'val <> : ''a -> ''a -> bool'
+  signature: 'val (<>) : ''a -> ''a -> bool'
   doc: '[<>] is the inequality operator'
   pattern: Value inequality comparison
 - module: ""
@@ -103,25 +103,25 @@
 - module: ""
   name: ==>
   type: function
-  signature: 'val ==> : bool -> bool -> bool'
+  signature: 'val (==>) : bool -> bool -> bool'
   doc: '[==>] is logical implication'
   pattern: Logical implication in mathematical reasoning
 - module: ""
   name: <==
   type: function
-  signature: 'val <== : bool -> bool -> bool'
+  signature: 'val (<==) : bool -> bool -> bool'
   doc: '[<==] is reverse logical implication'
   pattern: Reverse logical implication in mathematical reasoning
 - module: ""
   name: <==>
   type: function
-  signature: 'val <==> : bool -> bool -> bool'
+  signature: 'val (<==>) : bool -> bool -> bool'
   doc: '[<==>] is logical equivalence'
   pattern: Logical equivalence/biconditional in mathematical reasoning
 - module: ""
   name: +
   type: function
-  signature: 'val + : int -> int -> int'
+  signature: 'val (+) : int -> int -> int'
   doc: '[+] is integer addition'
   pattern: Basic arithmetic addition of integers
 - module: ""
@@ -133,7 +133,7 @@
 - module: ""
   name: '>='
   type: function
-  signature: 'val >= : int -> int -> bool'
+  signature: 'val (>=) : int -> int -> bool'
   doc: '[>=] is greater than or equal comparison for integers'
   pattern: Numeric comparison for ordering
 - module: ""
@@ -175,19 +175,19 @@
 - module: ""
   name: <
   type: function
-  signature: 'val < : int -> int -> bool'
+  signature: 'val (<) : int -> int -> bool'
   doc: '[<] is less than comparison for integers'
   pattern: Numeric comparison for strict ordering
 - module: ""
   name: <=
   type: function
-  signature: 'val <= : int -> int -> bool'
+  signature: 'val (<=) : int -> int -> bool'
   doc: '[<=] is less than or equal comparison for integers'
   pattern: Numeric comparison for non-strict ordering
 - module: ""
   name: '>'
   type: function
-  signature: 'val > : int -> int -> bool'
+  signature: 'val (>) : int -> int -> bool'
   doc: '[>] is greater than comparison for integers'
   pattern: Numeric comparison for strict ordering
 - module: ""
@@ -205,25 +205,25 @@
 - module: ""
   name: <.
   type: function
-  signature: 'val <. : real -> real -> bool'
+  signature: 'val (<.) : real -> real -> bool'
   doc: '[<.] is less than comparison for reals'
   pattern: Real number comparison for strict ordering
 - module: ""
   name: <=.
   type: function
-  signature: 'val <=. : real -> real -> bool'
+  signature: 'val (<=.) : real -> real -> bool'
   doc: '[<=.] is less than or equal comparison for reals'
   pattern: Real number comparison for non-strict ordering
 - module: ""
   name: '>.'
   type: function
-  signature: 'val >. : real -> real -> bool'
+  signature: 'val (>.) : real -> real -> bool'
   doc: '[>.] is greater than comparison for reals'
   pattern: Real number comparison for strict ordering
 - module: ""
   name: '>=.'
   type: function
-  signature: 'val >=. : real -> real -> bool'
+  signature: 'val (>=.) : real -> real -> bool'
   doc: '[>=.] is greater than or equal comparison for reals'
   pattern: Real number comparison for non-strict ordering
 - module: ""
@@ -241,7 +241,7 @@
 - module: ""
   name: ~-
   type: function
-  signature: 'val ~- : int -> int'
+  signature: 'val (~-) : int -> int'
   doc: '[~- x] returns the negation of integer [x]'
   pattern: Arithmetic negation of integers
 - module: ""
@@ -253,31 +253,31 @@
 - module: ""
   name: '-'
   type: function
-  signature: 'val - : int -> int -> int'
+  signature: 'val (-) : int -> int -> int'
   doc: '[-] is integer subtraction'
   pattern: Basic arithmetic subtraction
 - module: ""
   name: ~+
   type: function
-  signature: 'val ~+ : int -> int'
+  signature: 'val (~+) : int -> int'
   doc: '[~+ x] returns [x] unchanged (unary plus)'
   pattern: Identity operation on numbers
 - module: ""
   name: '*'
   type: function
-  signature: 'val * : int -> int -> int'
+  signature: 'val ( * ) : int -> int -> int'
   doc: '[*] is integer multiplication'
   pattern: Basic arithmetic multiplication
 - module: ""
   name: /
   type: function
-  signature: 'val / : int -> int -> int'
+  signature: 'val (/) : int -> int -> int'
   doc: Euclidian division on integers, see http://smtlib.cs.uiowa.edu/theories-Ints.shtml
   pattern: Integer division with rounding towards zero
 - module: ""
   name: mod
   type: function
-  signature: 'val mod : int -> int -> int'
+  signature: 'val (mod) : int -> int -> int'
   doc: Euclidian remainder on integers
   pattern: Computing remainders in modular arithmetic
 - module: ""
@@ -301,13 +301,13 @@
 - module: ""
   name: '|>'
   type: function
-  signature: 'val |> : ''a -> (''a -> ''b) -> ''b'
+  signature: 'val (|>) : ''a -> (''a -> ''b) -> ''b'
   doc: 'Pipeline operator. [x |> f] is the same as [f x], but it composes nicely: [ x |> f |> g |> h] can be more readable than [h(g(f x))].'
   pattern: Function composition in data processing pipelines
 - module: ""
   name: '@@'
   type: function
-  signature: 'val @@ : (''a -> ''b) -> ''a -> ''b'
+  signature: 'val (@@) : (''a -> ''b) -> ''a -> ''b'
   doc: 'Right-associative application operator. [f @@ x] is the same as [f x], but it binds to the right: [f @@ g @@ h @@ x] is the same as [f (g (h x))] but with fewer parentheses.'
   pattern: Nested function application without parentheses
 - module: ""
@@ -319,43 +319,43 @@
 - module: ""
   name: '%>'
   type: function
-  signature: 'val %> : (''a -> ''b) -> (''b -> ''c) -> ''a -> ''c'
+  signature: 'val (%>) : (''a -> ''b) -> (''b -> ''c) -> ''a -> ''c'
   doc: Mathematical composition operator. [f %> g] is [fun x -> g (f x)]
   pattern: Composing functions in mathematical style
 - module: ""
   name: -.
   type: function
-  signature: 'val -. : real -> real -> real'
+  signature: 'val (-.) : real -> real -> real'
   doc: '[-.] is subtraction for reals'
   pattern: Real number arithmetic subtraction
 - module: ""
   name: ~-.
   type: function
-  signature: 'val ~-. : real -> real'
+  signature: 'val (~-.) : real -> real'
   doc: '[~-.] is negation for reals'
   pattern: Real number arithmetic negation
 - module: ""
   name: '*.'
   type: function
-  signature: 'val *. : real -> real -> real'
+  signature: 'val ( *. ) : real -> real -> real'
   doc: '[*.] is multiplication for reals'
   pattern: Real number arithmetic multiplication
 - module: ""
   name: /.
   type: function
-  signature: 'val /. : real -> real -> real'
+  signature: 'val (/.) : real -> real -> real'
   doc: '[/.] is division for reals'
   pattern: Real number arithmetic division
 - module: ""
   name: '@'
   type: function
-  signature: 'val @ : ''a list -> ''a list -> ''a list'
+  signature: 'val (@) : ''a list -> ''a list -> ''a list'
   doc: Infix alias to {!List.append}
   pattern: List concatenation
 - module: ""
   name: ^
   type: function
-  signature: 'val ^ : String.t -> String.t -> String.t'
+  signature: 'val (^) : String.t -> String.t -> String.t'
   doc: Alias to {!String.append}
   pattern: String concatenation
 - module: ""
@@ -631,7 +631,7 @@
 - module: Real
   name: '*'
   type: function
-  signature: 'val (*) : real -> real -> real'
+  signature: 'val ( * ) : real -> real -> real'
   doc: Multiplies two real numbers
   pattern: Performing exact decimal multiplication without floating point errors
 - module: Real
@@ -965,7 +965,7 @@
 - module: Int
   name: '*'
   type: function
-  signature: 'val (*) : int -> int -> int'
+  signature: 'val ( * ) : int -> int -> int'
   doc: Multiplication operator for integers
   pattern: Basic arithmetic multiplication
 - module: Int
@@ -1503,11 +1503,8 @@
 - module: ""
   name: --
   type: function
-  signature: 'val -- : int list -> int list -> int list'
-  doc: |-
-    Alias to {!List.(--)}
-    - Note: `end` is not included in the generated list of `(start -- end)`.
-    - Example: `(1--3) (* gives [1;2] *)`
+  signature: 'val (--) : int -> int -> int list'
+  doc: 'Alias to {!List.(--)}. [a -- b] is [a; a+1; ...; b-1], excluding [b]: [1 -- 3] = [1; 2]'
   pattern: Integer range generation
 - module: List
   name: --

@@ -39,7 +39,7 @@
 
 
 `*`
-- Signature: `val (*) : real -> real -> real`
+- Signature: `val ( * ) : real -> real -> real`
 - Doc: Multiplies two real numbers
 
 

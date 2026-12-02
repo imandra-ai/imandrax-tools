@@ -34,9 +34,11 @@ all_module_signatures: str = """\
 
 <top-level>
 top-level (readily available, no need to quantify with module name)
-{% for entry in toplevel %}
+```iml
+{%- for entry in toplevel %}
   {{ entry.signature }}{% if entry.doc %}  (*  {{ entry.doc }}  *){% endif %}
-{% endfor %}
+{%- endfor %}
+```
 </top-level>
 
 {% for mod in modules %}

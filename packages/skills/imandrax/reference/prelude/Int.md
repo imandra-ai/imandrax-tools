@@ -47,7 +47,7 @@
 
 
 `*`
-- Signature: `val (*) : int -> int -> int`
+- Signature: `val ( * ) : int -> int -> int`
 - Doc: Multiplication operator for integers
 
 
