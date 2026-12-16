@@ -9,25 +9,25 @@ from __future__ import annotations
 from pydantic import ConfigDict
 from pydantic.dataclasses import dataclass
 
-dc = dataclass(config=ConfigDict(arbitrary_types_allowed=True))
+_CONFIG = ConfigDict(arbitrary_types_allowed=True)
 
 
-@dc
+@dataclass(config=_CONFIG)
 class AST:
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class mod(AST):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Module(mod):
     body: list[stmt]
 
 
-@dc
+@dataclass(config=_CONFIG)
 class stmt:
     # lineno: int
     # col_offset: int
@@ -36,7 +36,7 @@ class stmt:
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class ClassDef(stmt):
     name: str
     bases: list[expr]
@@ -45,21 +45,21 @@ class ClassDef(stmt):
     decorator_list: list[expr]
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Assign(stmt):
     targets: list[expr]
     value: expr
     type_comment: str | None
 
 
-@dc
+@dataclass(config=_CONFIG)
 class AugAssign(stmt):
     target: Name | Attribute | Subscript
     op: operator
     value: expr
 
 
-@dc
+@dataclass(config=_CONFIG)
 class AnnAssign(stmt):
     target: Name | Attribute | Subscript
     annotation: expr
@@ -67,24 +67,24 @@ class AnnAssign(stmt):
     simple: int
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Expr(stmt):
     # L792
     value: expr
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Pass(stmt):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Raise(stmt):
     exc: expr | None
     cause: expr | None
 
 
-@dc
+@dataclass(config=_CONFIG)
 class expr(AST):
     pass
     # lineno: int
@@ -93,37 +93,37 @@ class expr(AST):
     # end_col_offset: int | None
 
 
-@dc
+@dataclass(config=_CONFIG)
 class BoolOp(expr):
     op: boolop
     values: list[expr]
 
 
-@dc
+@dataclass(config=_CONFIG)
 class BinOp(expr):
     left: expr
     op: operator
     right: expr
 
 
-@dc
+@dataclass(config=_CONFIG)
 class UnaryOp(expr):
     op: unaryop
     operand: expr
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Dict(expr):
     keys: list[expr | None]
     values: list[expr]
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Set(expr):
     elts: list[expr]
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Call(expr):
     # L1024
     func: expr
@@ -138,21 +138,21 @@ type _ConstantValue = (
 )
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Constant(expr):
     # L1037
     value: _ConstantValue
     kind: str | None
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Attribute(expr):
     value: expr
     attr: str
     ctx: expr_context
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Subscript(expr):
     # L1139
     value: expr
@@ -160,21 +160,21 @@ class Subscript(expr):
     ctx: expr_context
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Name(expr):
     # L1162
     id: str
     ctx: expr_context
 
 
-@dc
+@dataclass(config=_CONFIG)
 class List(expr):
     # L1175
     elts: list[expr]
     ctx: expr_context
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Tuple(expr):
     # L1185
     elts: list[expr]
@@ -182,193 +182,193 @@ class Tuple(expr):
     # dims: list[expr]
 
 
-@dc
+@dataclass(config=_CONFIG)
 class expr_context(AST):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Load(expr_context):
     # L1239
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Store(expr_context):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Del(expr_context):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class boolop(AST):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class And(boolop):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Or(boolop):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class operator(AST):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Add(operator):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Sub(operator):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Mult(operator):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class MatMult(operator):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Div(operator):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Mod(operator):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Pow(operator):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class LShift(operator):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class RShift(operator):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class BitOr(operator):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class BitXor(operator):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class BitAnd(operator):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class FloorDiv(operator):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class unaryop(AST):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Invert(unaryop):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Not(unaryop):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class UAdd(unaryop):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class USub(unaryop):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class cmpop(AST):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Eq(cmpop):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class NotEq(cmpop):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Lt(cmpop):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class LtE(cmpop):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Gt(cmpop):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class GtE(cmpop):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Is(cmpop):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class IsNot(cmpop):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class In(cmpop):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class NotIn(cmpop):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class arg(AST):
     # lineno: int
     # col_offset: int
@@ -379,7 +379,7 @@ class arg(AST):
     type_comment: str | None
 
 
-@dc
+@dataclass(config=_CONFIG)
 class keyword(AST):
     # lineno: int
     # col_offset: int
@@ -389,7 +389,7 @@ class keyword(AST):
     value: expr
 
 
-@dc
+@dataclass(config=_CONFIG)
 class arguments(AST):
     posonlyargs: list[arg]
     args: list[arg]
@@ -400,13 +400,13 @@ class arguments(AST):
     defaults: list[expr]
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Lambda(expr):
     args: arguments
     body: expr
 
 
-@dc
+@dataclass(config=_CONFIG)
 class type_param(AST):
     # lineno: int
     # col_offset: int
@@ -415,26 +415,26 @@ class type_param(AST):
     pass
 
 
-@dc
+@dataclass(config=_CONFIG)
 class TypeVar(type_param):
     name: str
     bound: expr | None
     default_value: expr | None
 
 
-@dc
+@dataclass(config=_CONFIG)
 class ParamSpec(type_param):
     name: str
     default_value: expr | None
 
 
-@dc
+@dataclass(config=_CONFIG)
 class TypeVarTuple(type_param):
     name: str
     default_value: expr | None
 
 
-@dc
+@dataclass(config=_CONFIG)
 class FunctionDef(stmt):
     name: str
     args: arguments
@@ -445,7 +445,7 @@ class FunctionDef(stmt):
     type_params: list[type_param]
 
 
-@dc
+@dataclass(config=_CONFIG)
 class alias(AST):
     name: str
     asname: str | None
@@ -455,25 +455,25 @@ class alias(AST):
     # end_col_offset: int | None
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Assert(stmt):
     test: expr
     msg: expr | None
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Import(stmt):
     names: list[alias]
 
 
-@dc
+@dataclass(config=_CONFIG)
 class ImportFrom(stmt):
     module: str | None
     names: list[alias]
     level: int
 
 
-@dc
+@dataclass(config=_CONFIG)
 class Compare(expr):
     left: expr
     ops: list[cmpop]
