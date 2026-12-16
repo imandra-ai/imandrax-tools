@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
-from imandrax_codegen.art_parse import code_of_art
+from imandrax_codegen.backend import Backend, code_of_art
 from imandrax_codegen.gen_src import Lang, gen_test_cases
 from imandrax_codegen.unparse import join_code_parts
 
@@ -26,6 +26,16 @@ class Mode(StrEnum):
     model = 'model'
     decl = 'decl'
     fun_decomp = 'fun-decomp'
+
+
+BackendOption = Annotated[
+    Backend,
+    typer.Option(
+        '-b',
+        '--backend',
+        help='Artifact parser: `ocaml` (art_parse.exe) or `python` (imandrax_api.v2)',
+    ),
+]
 
 
 def read_input(path: str) -> str:
@@ -59,13 +69,14 @@ def code_of_artifact(
         Mode,
         typer.Option('-m', '--mode', help='Parse mode'),
     ] = Mode.model,
+    backend: BackendOption = 'ocaml',
 ) -> None:
     """Generate source code from ImandraX artifact."""
     content = read_input(input_path)
     target_lang = _parse_lang(lang)
     if isinstance(target_lang, Exception):
         raise target_lang
-    result = code_of_art(content, mode.value, target_lang)
+    result = code_of_art(content, mode.value, target_lang, backend=backend)
     write_output(output, result)
 
 
@@ -90,6 +101,7 @@ def gen_test_command(
         str | None,
         typer.Option('-o', '--output', help='Output file path (defaults to stdout)'),
     ] = None,
+    backend: BackendOption = 'ocaml',
 ) -> None:
     """Typer command for generating test cases from IML."""
     iml = read_input(iml_path)
@@ -101,7 +113,9 @@ def gen_test_command(
     if isinstance(target_lang, Exception):
         raise target_lang
 
-    type_def, test_def = gen_test_cases(iml, lang=target_lang, decomp_name=function)
+    type_def, test_def = gen_test_cases(
+        iml, lang=target_lang, decomp_name=function, backend=backend
+    )
     result = join_code_parts([type_def, test_def])
 
     write_output(output, result)

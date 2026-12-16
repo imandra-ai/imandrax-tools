@@ -22,7 +22,7 @@ from imandrax_codegen.unparse import (
 )
 from iml_query.processing import extract_type_decl_names
 
-from .art_parse import Lang, Mode, ast_of_art, code_of_art
+from .backend import Backend, Lang, Mode, ast_of_art, code_of_art
 
 curr_dir = Path(__file__).parent
 
@@ -50,6 +50,7 @@ def gen_source_code(
     model_res: DecomposeRes | VerifyRes | InstanceRes,
     lang: Lang,
     decls_res: GetDeclsRes,
+    backend: Backend = 'ocaml',
 ) -> tuple[str, str] | GenSourceCodeError:
     mode: Mode
     art: Artifact
@@ -86,20 +87,21 @@ def gen_source_code(
     match lang:
         case 'typescript':
             type_def_srcs = [
-                code_of_art(decl.artifact, mode='decl', lang=lang)
+                code_of_art(decl.artifact, mode='decl', lang=lang, backend=backend)
                 for decl in decls_res.decls
             ]
-            src_body = code_of_art(art, mode=mode, lang=lang)
+            src_body = code_of_art(art, mode=mode, lang=lang, backend=backend)
             return (
                 '\n'.join(type_def_srcs),
                 src_body,
             )
         case 'python':
             type_defs_stmts = [
-                ast_of_art(decl.artifact, mode='decl') for decl in decls_res.decls
+                ast_of_art(decl.artifact, mode='decl', backend=backend)
+                for decl in decls_res.decls
             ]
             type_def_stmts = [stmt for stmts in type_defs_stmts for stmt in stmts]
-            body_stmts = ast_of_art(art, mode=mode)
+            body_stmts = ast_of_art(art, mode=mode, backend=backend)
             type_def_src = unparse(type_def_stmts) if type_def_stmts else ''
             src_body = format_code(unparse(body_stmts))
 
@@ -140,6 +142,7 @@ def gen_test_cases(
     imandrax_api_key: str | None = None,
     imandrax_env: Literal['dev', 'prod'] | None = None,
     imandrax_url: str | None = None,
+    backend: Backend = 'ocaml',
 ) -> tuple[str, str]:
     """Decomp, get decl, and generate test cases as source code.
 
@@ -164,6 +167,8 @@ def gen_test_cases(
         imandrax_url: URL of the ImandraX server, e.g. a self-hosted one. The URL
             is `imandrax_url` > $IMANDRAX_URL > `imandrax_env` > $IMANDRAX_ENV >
             ~/.config/imandrax/config.toml
+        backend: artifact parser, `ocaml` (`art_parse.exe`) or `python`
+            (`imandrax_api.v2`); see `imandrax_codegen.backend`
 
     Return:
         Tuple of (type declarations, test case definition)
@@ -213,7 +218,7 @@ def gen_test_cases(
         arg_types: list[str] = extract_type_decl_names(iml)
         decls: GetDeclsRes = c.get_decls(arg_types)
 
-    src_res = gen_source_code(decomp_res, lang, decls)
+    src_res = gen_source_code(decomp_res, lang, decls, backend=backend)
     if isinstance(src_res, GenSourceCodeError):
         raise src_res
     else:
@@ -229,6 +234,7 @@ def gen_counter_example(
     imandrax_api_key: str | None = None,
     imandrax_env: Literal['dev', 'prod'] | None = None,
     imandrax_url: str | None = None,
+    backend: Backend = 'ocaml',
 ) -> tuple[str, str]:
     """Decomp, get decl, and generate test cases as source code.
 
@@ -240,6 +246,8 @@ def gen_counter_example(
         imandrax_url: URL of the ImandraX server, e.g. a self-hosted one. The URL
             is `imandrax_url` > $IMANDRAX_URL > `imandrax_env` > $IMANDRAX_ENV >
             ~/.config/imandrax/config.toml
+        backend: artifact parser, `ocaml` (`art_parse.exe`) or `python`
+            (`imandrax_api.v2`); see `imandrax_codegen.backend`
 
     Return:
         Tuple of (type declarations, test case definition)
@@ -267,7 +275,7 @@ def gen_counter_example(
         arg_types: list[str] = extract_type_decl_names(iml)
         decls: GetDeclsRes = c.get_decls(arg_types)
 
-    src_res = gen_source_code(model_res, lang, decls)
+    src_res = gen_source_code(model_res, lang, decls, backend=backend)
     if isinstance(src_res, GenSourceCodeError):
         raise src_res
     else:
